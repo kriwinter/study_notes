@@ -187,3 +187,182 @@ flowchart TB
 
 ```
 
+### 条件判断
+
+```mermaid
+flowchart TD
+    A["条件: if 条件1: ..."] -->|"True"| B["执行代码块1"]
+    A -->|"False"| C{"elif 条件2"}
+    C -->|"True"| D["执行代码块2"]
+    C -->|"False"| E["else:<br/>兜底执行"]
+
+```
+
+### 模式匹配
+
+```mermaid
+flowchart LR
+    subgraph 基本匹配
+        M1["match value"] -->|"case 'x':"| N1["执行"]
+        M1 -->|"case 'a' | 'b':"| N2["或模式"]
+        M1 -->|"case _:"| N3["<br/>通配符兜底"]
+    end
+    
+    subgraph 解构匹配
+        D1["case x, y:"] --> D2["解构元组/列表"]
+    end
+    
+    subgraph 守卫条件
+        G1["case x if x>0:"] --> G2["满足守卫才执行"]
+    end
+
+```
+
+### 循环
+
+```mermaid
+flowchart TB
+    subgraph for循环
+        F1["for i in range n"] --> F2{"遍历完成?"}
+        F2 -->|"否"| F3["执行循环体"]
+        F3 --> F2
+        F2 -->|"是"| F4["退出"]
+        F3 -->|"break"| F5["强制退出"]
+        F3 -->|"continue"| F3
+    end
+    
+    subgraph while循环
+        W1["while 条件"] --> W2{"条件为真?"}
+        W2 -->|"是"| W3["执行循环体"]
+        W3 --> W2
+        W2 -->|"否"| W4["退出"]
+    end
+    
+    subgraph for-else
+        E1["for ... else:<br/>循环正常结束执行<br/>有 break 则不执行"]
+    end
+
+```
+
+### 字典
+
+```mermaid
+flowchart TB
+    subgraph dict字典["<b>dict 字典</b><br/>键唯一 · 无序 · 哈希存储"]
+        D1["创建: key:value"]
+        D2["访问: d key"]
+        D3["增改: d key = value"]
+        D4["删除: d.pop key"]
+        D5["判断: key in d"]
+        D6["安全取值: d.get key, default"]
+        D7["遍历: for k,v in d.items"]
+    end
+
+```
+
+### 集合
+
+```mermaid
+flowchart TB
+    subgraph set["<b>set 集合</b><br/>元素唯一 · 无序 · 哈希存储"]
+        direction LR
+        S1["<b>创建</b><br/>s=1,2,3<br/>空集: set"]
+        S2["<b>增</b><br/>s.add x"]
+        S3["<b>删</b><br/>s.remove x 不存在报错
+s.discard x 不报错"]
+        S4["<b>判断</b><br/>x in s"]
+    end
+    
+    subgraph 运算["集合运算"]
+        direction LR
+        A["交集: s1 & s2"]
+        B["并集: s1 | s2"]
+        C["差集: s1 - s2"]
+        D["对称差: s1 ^ s2"]
+    end
+
+```
+
+### 函数
+
+#### 函数定义
+
+```mermaid
+flowchart TB
+    subgraph 函数定义
+        A["<b>def 函数名 参数:</b><br/>    函数体<br/>    return 返回值"]
+    end
+    
+    subgraph 返回值
+        B["return 返回结果<br/>无 return → 返回 None"] --> C["多返回值<br/>实际返回 tuple"]
+    end
+    
+    subgraph 空函数
+        D["def nop():<br/>    pass 占位"]
+    end
+    
+    subgraph 内置函数
+        E["max min abs"] --> F["类型转换<br/>int float str"]
+    end
+    
+    函数定义 --> 返回值
+    函数定义 --> 空函数
+    函数定义 --> 内置函数
+
+```
+
+#### 函数参数
+
+```mermaid
+flowchart LR
+    subgraph 参数类型
+        A["<b>位置参数</b><br/>def f a,b
+按顺序传 必填"] --> B
+        
+        C["<b>默认参数</b><br/>def f a,n=2
+可不传 有默认值"] --> B
+        
+        D["<b>可变参数</b><br/>def f *args
+接收任意个 转 tuple"] --> B
+        
+        E["<b>关键字参数</b><br/>def f **kwargs
+接收键值对 转 dict"] --> B
+        
+        F["<b>命名关键字</b><br/>def f ,*,c,d
+*后必须用 key=value"] --> B
+    end
+    
+    subgraph 调用结果
+        B["函数调用<br/>f 1,2,n=3<br/>*args **kwargs"]
+    end
+
+```
+
+#### 参数类型检查
+
+```mermaid
+flowchart TD
+    A["isinstance x, int,float"] -->|"True"| B["类型正确 继续执行"]
+    A -->|"False"| C["<b>raise TypeError</b><br/>抛出异常提示用户"]
+    C --> D["程序中断<br/>显示错误信息"]
+
+```
+
+#### 递归函数
+
+```mermaid
+flowchart TD
+    A["<b>递归三要素</b>"] --> B["1. 终止条件<br/>if n == 1: return"]
+    A --> C["2. 函数核心逻辑<br/>本层要做的事"]
+    A --> D["3. 自我调用<br/>参数要朝终止条件逼近"]
+    
+    subgraph 汉诺塔示例
+        E["move n,A,B,C"] --> F{"n == 1?"}
+        F -->|"是"| G["A --  C 直接移动"]
+        F -->|"否"| H["1. move n-1,A,C,B<br/>把上面 n-1 移到 B"]
+        H --> I["2. A --  C 移动最底层"]
+        I --> J["3. move n-1,B,A,C<br/>把 n-1 从 B 移到 C"]
+    end
+
+```
+
